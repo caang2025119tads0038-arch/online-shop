@@ -3,21 +3,41 @@
 <html>
     <head>
         <meta charset="utf-8"/>
-        <title>{% block title%}My shop{% endblock %}</title>
-        <liink href="{% static "css/base.html" %}" rel="stylesheet">
+        <title>{% block title %}MusicLand{% endblock %}</title>
+        <script>
+            (function () {
+                const saved = localStorage.getItem("theme");
+                const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                const theme = saved || (prefersDark ? "dark" : "light");
+                document.documentElement.setAttribute("data-theme", theme);
+            })();
+        </script>
+        <link href="{% static 'css/base.css' %}" rel="stylesheet">
     </head>
     <body>
         <div id="header">
-            <a href="/" class="logo">My shop</a>
+            <a href="/" class="logo">MusicLand</a>
         </div>
         <div id="subheader">
             <div class="cart">
                 Your cart is empty.
             </div>
+            <label class="theme-switch" for="theme-toggle">
+                <span class="theme-switch__label" id="theme-label">Light</span>
+                <input
+                    type="checkbox"
+                    id="theme-toggle"
+                    class="theme-switch__input"
+                    role="switch"
+                    aria-label="Switch between light and dark themes"
+                >
+                <span class="theme-switch__track" aria-hidden="true"></span>
+            </label>
         </div>
         <div id="content">
-            {% block content%}
+            {% block content %}
             {% endblock %}
         </div>
+        <script src="{% static 'js/global.js' %}" defer></script> 
     </body>
 </html>
